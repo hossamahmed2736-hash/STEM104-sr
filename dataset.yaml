@@ -1,0 +1,7 @@
+names:
+- car
+- ambulance
+nc: 2
+path: E:\STEM 26\dataset
+train: images/train
+val: images/val

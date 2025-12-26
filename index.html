@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Road Tracking System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-road"></i>
+                <span>SmartRoad</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#dashboard" class="nav-link active">Dashboard</a></li>
+                <li><a href="#analytics" class="nav-link">Analytics</a></li>
+                <li><a href="#sensors" class="nav-link">Sensors</a></li>
+                <li><a href="#alerts" class="nav-link">Alerts</a></li>
+                <li><a href="#settings" class="nav-link">Settings</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Smart Road Tracking System</h1>
+            <p class="hero-subtitle">Real-time vehicle monitoring with AI-powered traffic predictions</p>
+            <div class="status-indicator">
+                <span class="status-dot pulse"></span>
+                <span>System Active</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard" id="dashboard">
+        <div class="container">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <!-- Sensor 1 Card -->
+                <div class="stat-card sensor-1">
+                    <div class="card-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Sensor 1 (Entry)</h3>
+                        <div class="counter-display">
+                            <span class="counter" id="sensor1-count">0</span>
+                            <span class="counter-label">Vehicles</span>
+                        </div>
+                        <div class="sensor-status">
+                            <span class="status-badge active">Active</span>
+                            <span class="last-detection" id="sensor1-time">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sensor 2 Card -->
+                <div class="stat-card sensor-2">
+                    <div class="card-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Sensor 2 (Exit)</h3>
+                        <div class="counter-display">
+                            <span class="counter" id="sensor2-count">0</span>
+                            <span class="counter-label">Vehicles</span>
+                        </div>
+                        <div class="sensor-status">
+                            <span class="status-badge active">Active</span>
+                            <span class="last-detection" id="sensor2-time">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RFID Card -->
+                <div class="stat-card rfid">
+                    <div class="card-icon">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Emergency Vehicles</h3>
+                        <div class="counter-display">
+                            <span class="counter" id="ambulance-count">0</span>
+                            <span class="counter-label">Ambulances</span>
+                        </div>
+                        <div class="sensor-status">
+                            <span class="status-badge active"> Active</span>
+                            <span class="last-detection" id="rfid-time">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Total Traffic Card -->
+                <div class="stat-card total">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Total Traffic</h3>
+                        <div class="counter-display">
+                            <span class="counter" id="total-count">0</span>
+                            <span class="counter-label">Total Vehicles</span>
+                        </div>
+                        <div class="sensor-status">
+                            <span class="traffic-level" id="traffic-level">Low</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Recommendations Section -->
+            <section class="ai-recommendations" id="analytics">
+                <div class="ai-header">
+                    <h2><i class="fas fa-brain"></i> AI Traffic Recommendations</h2>
+                    <span class="ai-status" id="ai-status">
+                        <i class="fas fa-circle"></i> AI Active
+                    </span>
+                </div>
+                <div class="ai-content">
+                    <div class="prediction-card">
+                        <div class="prediction-icon">
+                            <i class="fas fa-chart-area"></i>
+                        </div>
+                        <div class="prediction-info">
+                            <h4>Traffic Prediction</h4>
+                            <p id="traffic-prediction">Analyzing traffic patterns...</p>
+                        </div>
+                    </div>
+                    <div class="recommendations-list" id="recommendations-list">
+                        <div class="recommendation-item info">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Initializing AI recommendations...</span>
+                        </div>
+                    </div>
+                    <div class="ai-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Confidence</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" id="confidence-bar" style="width: 0%"></div>
+                            </div>
+                            <span class="metric-value" id="confidence-value">0%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Next Peak Expected</span>
+                            <span class="metric-value" id="peak-time">Calculating...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Control Panel -->
+            <section class="control-panel" id="sensors">
+                <div class="panel-header">
+                    <h2><i class="fas fa-sliders-h"></i> Control Panel</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="control-buttons">
+                        <button class="btn btn-simulate" id="btn-sensor1">
+                            <i class="fas fa-play"></i> Simulate Sensor 1
+                        </button>
+                        <button class="btn btn-simulate" id="btn-sensor2">
+                            <i class="fas fa-play"></i> Simulate Sensor 2
+                        </button>
+                        <button class="btn btn-ambulance" id="btn-ambulance">
+                            <i class="fas fa-ambulance"></i> Simulate Ambulance
+                        </button>
+                        <button class="btn btn-reset" id="btn-reset">
+                            <i class="fas fa-redo"></i> Reset Counters
+                        </button>
+
+                        <!-- Extra buttons for other pages (camera, route, training) -->
+                        <button class="btn btn-simulate" id="btn-camera">
+                            <i class="fas fa-video"></i> Open Camera
+                        </button>
+                        <button class="btn btn-simulate" id="btn-route">
+                            <i class="fas fa-route"></i> Route Optimization
+                        </button>
+                        
+                        <!-- ESP32 connect button will be injected here by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Activity Feed -->
+            <section class="activity-section" id="alerts">
+                <div class="activity-header">
+                    <h2><i class="fas fa-list"></i> Live Activity Feed</h2>
+                    <button class="btn-clear" id="btn-clear-feed">Clear</button>
+                </div>
+                <div class="activity-feed" id="activity-feed">
+                    <div class="activity-item system">
+                        <div class="activity-icon">
+                            <i class="fas fa-power-off"></i>
+                        </div>
+                        <div class="activity-content">
+                            <span class="activity-text">System initialized</span>
+                            <span class="activity-time">Just now</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Emergency Alert Banner -->
+            <div class="emergency-alert" id="emergency-alert">
+                <div class="alert-content">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>EMERGENCY VEHICLE DETECTED - CLEAR THE WAY</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="settings">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>SmartRoad System</h3>
+                <p>Advanced traffic monitoring and management solution for modern cities.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#analytics">Analytics</a></li>
+                    <li><a href="#documentation">Documentation</a></li>
+                    <li><a href="#support">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#api">API Documentation</a></li>
+                    <li><a href="#guides">User Guides</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>System Status</h4>
+                <div class="system-status">
+                    <div class="status-item">
+                        <span class="status-dot active"></span>
+                        <span>Sensors: Online</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-dot active"></span>
+                        <span>RFID: Online</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-dot active"></span>
+                        <span>AI Engine: Online</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-dot active"></span>
+                        <span>Database: Online</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 SmartRoad Tracking System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

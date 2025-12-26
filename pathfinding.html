@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Optimization - Smart Road System</title>
+    <link rel="stylesheet" href="pathfinding.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-route"></i>
+                <span>Route Optimization</span>
+            </div>
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                Back to Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Dijkstra's Shortest Path Algorithm</h1>
+            <p>Interactive route optimization using real-time traffic data</p>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Canvas Section -->
+            <div class="canvas-section">
+                <div class="canvas-header">
+                    <h2>
+                        <i class="fas fa-map"></i>
+                        Road Network Map
+                    </h2>
+                    <div class="canvas-controls">
+                        <button class="btn-mode" id="btn-add-node">
+                            <i class="fas fa-plus-circle"></i>
+                            Add Node
+                        </button>
+                        <button class="btn-mode" id="btn-add-edge">
+                            <i class="fas fa-link"></i>
+                            Add Route
+                        </button>
+                        <button class="btn-mode" id="btn-select">
+                            <i class="fas fa-mouse-pointer"></i>
+                            Select
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="canvas-container">
+                    <canvas id="roadCanvas"></canvas>
+                    <div class="canvas-info" id="canvasInfo">
+                        Click to add nodes. Select two nodes to create routes.
+                    </div>
+                </div>
+
+                <div class="canvas-footer">
+                    <button class="btn btn-primary" id="btn-find-path">
+                        <i class="fas fa-search"></i>
+                        Find Shortest Path
+                    </button>
+                    <button class="btn btn-secondary" id="btn-clear-path">
+                        <i class="fas fa-eraser"></i>
+                        Clear Path
+                    </button>
+                    <button class="btn btn-danger" id="btn-reset">
+                        <i class="fas fa-trash"></i>
+                        Reset Map
+                    </button>
+                    <button class="btn btn-success" id="btn-load-traffic">
+                        <i class="fas fa-download"></i>
+                        Load Traffic Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="controls-section">
+                <!-- Algorithm Info -->
+                <div class="info-card">
+                    <h3><i class="fas fa-info-circle"></i> Algorithm Info</h3>
+                    <div class="info-content">
+                        <div class="info-item">
+                            <span class="label">Algorithm:</span>
+                            <span class="value">Dijkstra's Algorithm</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Complexity:</span>
+                            <span class="value">O((V + E) log V)</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Status:</span>
+                            <span class="value status-ready" id="algo-status">Ready</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Node Selection -->
+                <div class="info-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Path Selection</h3>
+                    <div class="selection-content">
+                        <div class="select-group">
+                            <label>Start Node:</label>
+                            <select id="start-node" class="node-select">
+                                <option value="">Select start...</option>
+                            </select>
+                        </div>
+                        <div class="select-group">
+                            <label>End Node:</label>
+                            <select id="end-node" class="node-select">
+                                <option value="">Select end...</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="info-card">
+                    <h3><i class="fas fa-chart-line"></i> Path Results</h3>
+                    <div class="results-content" id="results-content">
+                        <div class="no-result">
+                            <i class="fas fa-search"></i>
+                            <p>Run algorithm to see results</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Traffic Integration -->
+                <div class="info-card">
+                    <h3><i class="fas fa-traffic-light"></i> Traffic Integration</h3>
+                    <div class="traffic-content">
+                        <div class="traffic-stat">
+                            <i class="fas fa-car"></i>
+                            <div>
+                                <span class="stat-label">Current Traffic</span>
+                                <span class="stat-value" id="current-traffic">0 vehicles</span>
+                            </div>
+                        </div>
+                        <div class="traffic-stat">
+                            <i class="fas fa-road"></i>
+                            <div>
+                                <span class="stat-label">Congested Routes</span>
+                                <span class="stat-value" id="congested-routes">0 routes</span>
+                            </div>
+                        </div>
+                        <p class="traffic-info">
+                            <i class="fas fa-info-circle"></i>
+                            Route weights automatically adjust based on real-time traffic from ESP32 sensors
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Nodes List -->
+                <div class="info-card">
+                    <h3><i class="fas fa-list"></i> Network Nodes</h3>
+                    <div class="nodes-list" id="nodes-list">
+                        <div class="empty-list">
+                            <i class="fas fa-plus"></i>
+                            <p>Add nodes to the map</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Algorithm Steps Visualization -->
+        <div class="steps-section">
+            <div class="steps-header">
+                <h2><i class="fas fa-shoe-prints"></i> Algorithm Execution Steps</h2>
+            </div>
+            <div class="steps-content" id="steps-content">
+                <div class="step-placeholder">
+                    <i class="fas fa-play"></i>
+                    <p>Algorithm steps will appear here during execution</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+        <h4>Legend</h4>
+        <div class="legend-items">
+            <div class="legend-item">
+                <div class="legend-node node-default"></div>
+                <span>Regular Node</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-node node-start"></div>
+                <span>Start Node</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-node node-end"></div>
+                <span>End Node</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-node node-visited"></div>
+                <span>Visited Node</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-line"></div>
+                <span>Route</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-line shortest"></div>
+                <span>Shortest Path</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="pathfinding.js"></script>
+</body>
+</html>
